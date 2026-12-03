@@ -47,6 +47,20 @@
     background:var(--mint);color:var(--mint-ink);font-weight:700;font-variant-numeric:tabular-nums}
   .empty{color:var(--muted)}
   [hidden]{display:none!important}
+
+@media (max-width: 480px){
+  body{font-size:14px;padding:14px}
+  .pad{padding:20px 18px 22px}
+  h1{font-size:1.35rem}
+  .who{font-size:1.35rem}
+  p.sub{font-size:.88rem;margin-bottom:16px}
+  label{font-size:.85rem;margin:12px 0 5px}
+  small{font-size:.76rem}
+  button{padding:10px;font-size:.92rem;margin-top:16px}
+  .kelas{font-size:.8rem;padding:3px 12px;margin-bottom:16px}
+  li{padding:9px 0;font-size:.92rem}
+  li span.n{min-width:2.8rem;padding:3px 10px;font-size:.88rem}
+}
 </style>
 </head>
 <body>
@@ -79,7 +93,7 @@
 
 <script>
   // GANTI dengan URL web app Apps Script Anda (berakhiran /exec)
-  const API = 'TEMPEL_URL_WEB_APP_/exec_DI_SINI';
+  const API = 'https://script.google.com/macros/s/AKfycbyywX4EbZa04OuDrpBMUBhMLNfJycX51eORY5IPUDuumxrWamANFNj1jh_OfUe_mdA/exec';
 
   const $ = id => document.getElementById(id);
 
