@@ -1,147 +1,465 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Cek Nilai Siswa</title>
-<style>
-  :root{
-    color-scheme: light;
-    --bg:#E8F3FB; --panel:#FFFFFF; --ink:#1B2A4A; --muted:#62718F;
-    --brand:#3A5BD9; --brand-ink:#FFFFFF; --sun:#FFC94D; --mint:#DDF6EC; --mint-ink:#116B4D;
-    --line:#E1E9F4; --err:#C0392B;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
-    background:var(--bg);color:var(--ink);
-    font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-  main{width:100%;max-width:460px;background:var(--panel);border-radius:18px;overflow:hidden;
-    box-shadow:0 10px 30px rgba(40,70,140,.12)}
-  main::before{content:"";display:block;height:8px;background:var(--sun)}
-  .pad{padding:28px 26px 30px}
-  h1,.who{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
-  h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}
-  p.sub{margin:0 0 22px;color:var(--muted);font-size:.95rem}
-  label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
-  input{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:#F8FBFF;
-    border:1.5px solid var(--line);border-radius:10px}
-  input:focus{border-color:var(--brand);background:#fff}
-  input:focus-visible,button:focus-visible{outline:3px solid rgba(58,91,217,.4);outline-offset:2px}
-  small{color:var(--muted);font-size:.82rem}
-  button{width:100%;margin-top:20px;padding:13px;font:inherit;font-weight:600;cursor:pointer;
-    background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px}
-  button:hover:not(:disabled){background:#2F4CC0}
-  button:disabled{opacity:.6;cursor:wait}
-  button.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line)}
-  button.ghost:hover{background:#F3F7FF}
-  #err{color:var(--err);margin:14px 0 0;font-size:.92rem;min-height:1.4em}
-  .hai{margin:0;color:var(--muted)}
-  .who{margin:2px 0 10px;font-size:1.7rem;line-height:1.2}
-  .kelas{display:inline-block;margin:0 0 22px;padding:4px 14px;border-radius:999px;
-    background:var(--sun);color:#4A3500;font-weight:700;font-size:.9rem}
-  ul{list-style:none;margin:0;padding:0}
-  li{display:flex;justify-content:space-between;align-items:center;gap:12px;
-    padding:12px 0;border-bottom:1px solid var(--line)}
-  li span.n{min-width:3.2rem;text-align:center;padding:4px 12px;border-radius:999px;
-    background:var(--mint);color:var(--mint-ink);font-weight:700;font-variant-numeric:tabular-nums}
-  .empty{color:var(--muted)}
-  [hidden]{display:none!important}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
 
-@media (max-width: 480px){
-  body{font-size:14px;padding:14px}
-  .pad{padding:20px 18px 22px}
-  h1{font-size:1.35rem}
-  .who{font-size:1.35rem}
-  p.sub{font-size:.88rem;margin-bottom:16px}
-  label{font-size:.85rem;margin:12px 0 5px}
-  small{font-size:.76rem}
-  button{padding:10px;font-size:.92rem;margin-top:16px}
-  .kelas{font-size:.8rem;padding:3px 12px;margin-bottom:16px}
-  li{padding:9px 0;font-size:.92rem}
-  li span.n{min-width:2.8rem;padding:3px 10px;font-size:.88rem}
-}
-</style>
+  <title>Hasil ASAS KKA | SMAN 1 Bukateja</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #102b46, #176b87);
+      color: white;
+      padding: 42px 20px 70px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 23px;
+      margin: 0 0 9px;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      font-size: 13px;
+      margin: 0;
+      color: #dbeafe;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      margin: -40px auto 30px;
+      padding: 0 16px;
+      position: relative;
+    }
+
+    .card {
+      background: white;
+      border-radius: 17px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    .card h2 {
+      text-align: center;
+      font-size: 21px;
+      margin: 0 0 8px;
+      color: #102b46;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 17px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 15px;
+      outline: none;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    input:focus {
+      border-color: #176b87;
+      box-shadow: 0 0 0 3px rgba(23,107,135,.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #176b87;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 22px;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: #12546b;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      margin-top: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .result {
+      display: none;
+    }
+
+    .student-info {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    .info-row:last-child {
+      border: none;
+    }
+
+    .info-row span:first-child {
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .info-row span:last-child {
+      font-weight: bold;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .score-box {
+      text-align: center;
+      background: linear-gradient(135deg, #102b46, #176b87);
+      color: white;
+      border-radius: 13px;
+      padding: 27px 15px;
+      margin-top: 18px;
+    }
+
+    .score-box small {
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    .score {
+      font-size: 58px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .logout {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .logout:hover {
+      background: #cbd5e1;
+    }
+
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 11px;
+      line-height: 1.7;
+      padding: 10px 15px 25px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media(max-width: 400px) {
+      .card {
+        padding: 24px 19px;
+      }
+
+      .header h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
- <div class="pad">
-  <section id="login">
-    <h1>Cek Nilai ASAS</h1>
-    <p class="sub">Masuk dengan NISN dan tanggal lahirmu. Hanya kamu yang bisa melihat nilaimu.</p>
-    <form id="f" autocomplete="off">
-      <label for="nisn">NISN</label>
-      <input id="nisn" inputmode="numeric" maxlength="12" required>
-      <label for="tgl">Tanggal lahir</label>
-      <input id="tgl" inputmode="numeric" placeholder="17-08-2008" maxlength="10" required>
-      <small>Format: hari-bulan-tahun, misalnya 17-08-2008</small>
-      <button id="btn" type="submit">Lihat nilai</button>
-      <p id="err" role="alert"></p>
-    </form>
-  </section>
 
-  <section id="hasil" hidden>
-    <p class="hai">Halo,</p>
-    <p class="who" id="nama"></p>
-    <span class="kelas" id="kelas"></span>
-    <ul id="rows"></ul>
-    <p class="empty" id="kosong" hidden>Nilai belum tersedia.</p>
-    <button class="ghost" id="keluar" type="button">Keluar</button>
-  </section>
- </div>
-</main>
+  <header class="header">
+    <h1> HASIL ASAS</h1>
+    <p>SMA NEGERI 1 BUKATEJA</p>
+  </header>
 
-<script>
-  // GANTI dengan URL web app Apps Script Anda (berakhiran /exec)
-  const API = 'https://script.google.com/macros/s/AKfycbytHyF-unAMupb356hFZkQ0-vG4am4G4bxxt0aGUrE77VWA7gUi6x39ybE7ItJTOvni/exec';
+  <main class="container">
 
-  const $ = id => document.getElementById(id);
+    <!-- HALAMAN LOGIN -->
+    <section class="card" id="loginPage">
+      
+      <div class="subtitle">
+        Silakan masukkan identitas Anda untuk melihat
+        hasil Asesmen Sumatif Akhir Semester.
+      </div>
 
-  $('f').addEventListener('submit', e => {
-    e.preventDefault();
-    $('err').textContent = '';
-    $('btn').disabled = true;
-    $('btn').textContent = 'Memeriksa…';
-    // Tanpa header Content-Type agar tidak memicu pemeriksaan CORS
-    fetch(API, {
-      method: 'POST',
-      body: JSON.stringify({ nisn: $('nisn').value.trim(), tgl: $('tgl').value.trim() })
-    })
-      .then(r => r.json())
-      .then(tampil)
-      .catch(() => gagal('Terjadi gangguan. Coba lagi sebentar.'));
-  });
+      <form id="loginForm">
 
-  function gagal(pesan){
-    $('err').textContent = pesan;
-    $('btn').disabled = false;
-    $('btn').textContent = 'Lihat nilai';
-  }
+        <label for="nisn">Nomor Induk Siswa Nasional (NISN)</label>
 
-  function tampil(r){
-    if (!r.ok) return gagal(r.pesan);
-    $('nama').textContent = r.nama;
-    $('kelas').textContent = r.kelas ? 'Kelas ' + r.kelas : '';
-    $('kelas').hidden = !r.kelas;
-    const ul = $('rows'); ul.textContent = '';
-    r.nilai.forEach(n => {
-      const li = document.createElement('li');
-      const a = document.createElement('span'); a.textContent = n.mapel;
-      const b = document.createElement('span'); b.className = 'n'; b.textContent = n.nilai;
-      li.append(a, b); ul.append(li);
+        <input
+          type="text"
+          id="nisn"
+          placeholder="Masukkan NISN"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="20"
+          required
+        >
+
+        <label for="tanggal">Tanggal Lahir</label>
+
+        <input
+          type="date"
+          id="tanggal"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          MASUK
+        </button>
+
+      </form>
+
+      <div id="message" class="message"></div>
+
+    </section>
+
+    <!-- HALAMAN HASIL -->
+    <section class="card result" id="resultPage">
+
+      <h2>Hasil Asesmen</h2>
+
+      <div class="subtitle">
+        Berikut identitas dan hasil asesmen Anda.
+      </div>
+
+      <div class="student-info">
+
+        <div class="info-row">
+          <span>Nama Lengkap</span>
+          <span id="nama"></span>
+        </div>
+
+        <div class="info-row">
+          <span>NISN</span>
+          <span id="nisnResult"></span>
+        </div>
+
+        <div class="info-row">
+          <span>Tanggal Lahir</span>
+          <span id="tanggalResult"></span>
+        </div>
+
+        <div class="info-row">
+          <span>Kelas</span>
+          <span id="kelas"></span>
+        </div>
+
+      </div>
+
+      <div class="score-box">
+
+        <small>NILAI ASAS KKA</small>
+
+        <div class="score" id="nilai">-</div>
+
+        <small>Tahun Pelajaran 2026/2027</small>
+
+      </div>
+
+      <button class="logout" onclick="logout()">
+        KELUAR
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 SMA Negeri 1 Bukateja<br>
+    Portal Informasi Hasil Asesmen Siswa
+  </footer>
+
+  <script>
+
+    // GANTI DENGAN URL CLOUDFLARE WORKER ANDA
+    const API_URL = 'https://cek-nilai-api.raafiimamfauzan.workers.dev/';
+
+    const form = document.getElementById('loginForm');
+    const button = document.getElementById('loginButton');
+
+    // PROSES LOGIN
+    form.addEventListener('submit', async function(e) {
+
+      e.preventDefault();
+
+      const nisn = document.getElementById('nisn').value.trim();
+      const tanggal = document.getElementById('tanggal').value;
+
+      if (!nisn || !tanggal) {
+        showMessage('NISN dan tanggal lahir wajib diisi.');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'MEMERIKSA DATA...';
+
+      hideMessage();
+
+      try {
+
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            nisn: nisn,
+            tanggalLahir: tanggal
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Server tidak merespons dengan benar.');
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+          showMessage(result.message);
+          return;
+        }
+
+        showResult(result.student);
+
+      } catch (error) {
+
+        showMessage(
+          'Tidak dapat menghubungi server. Periksa koneksi internet Anda.'
+        );
+
+      } finally {
+
+        button.disabled = false;
+        button.textContent = 'MASUK';
+
+      }
+
     });
-    $('kosong').hidden = r.nilai.length > 0;
-    $('login').hidden = true;
-    $('hasil').hidden = false;
-  }
 
-  $('keluar').addEventListener('click', () => {
-    $('f').reset();
-    $('rows').textContent = '';
-    $('hasil').hidden = true;
-    $('login').hidden = false;
-    gagal('');
-  });
-</script>
+    // MENAMPILKAN HASIL
+    function showResult(student) {
+
+      document.getElementById('nama').textContent =
+        student.nama || '-';
+
+      document.getElementById('nisnResult').textContent =
+        student.nisn || '-';
+
+      document.getElementById('tanggalResult').textContent =
+        student.tanggalLahir || '-';
+
+      document.getElementById('kelas').textContent =
+        student.kelas || '-';
+
+      document.getElementById('nilai').textContent =
+        student.nilai !== '' && student.nilai != null
+          ? student.nilai
+          : '-';
+
+      document.getElementById('loginPage')
+        .classList.add('hidden');
+
+      document.getElementById('resultPage')
+        .style.display = 'block';
+
+      window.scrollTo(0, 0);
+
+    }
+
+    // PESAN KESALAHAN
+    function showMessage(message) {
+
+      const el = document.getElementById('message');
+
+      el.textContent = message;
+      el.className = 'message error';
+
+    }
+
+    function hideMessage() {
+
+      const el = document.getElementById('message');
+
+      el.textContent = '';
+      el.className = 'message';
+
+    }
+
+    // KELUAR
+    function logout() {
+
+      document.getElementById('loginPage')
+        .classList.remove('hidden');
+
+      document.getElementById('resultPage')
+        .style.display = 'none';
+
+      form.reset();
+      hideMessage();
+
+      window.scrollTo(0, 0);
+
+    }
+
+  </script>
+
 </body>
 </html>
